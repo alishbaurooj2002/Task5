@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Bootstrap 5 Template</title>
+    <meta charset="utf-8">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+    <style>
+        /* Header icon container */
+        .header-btn {
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-btn {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            color: #9ca3af;
+            transition: color 0.25s ease;
+        }
+
+        .nav-icon:hover {
+            color: #ffffff;
+        }
+
+        .icon-btn.active .nav-icon {
+            color: #7CFF00;
+        }
+
+        .back {
+            background-image: url('https://preview.colorlib.com/theme/startup2/img/banner/banner.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .back::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.61);
+        }
+
+        .back > * {
+            position: relative;
+            z-index: 2;
+        }
+        /* .service-card {
+            border: 1px solid #dee2e6;
+            transition: border-color 0.3s ease;
+        } */
+        .service-card:hover {
+           --bs-border-color: #0d6efd; /* Bootstrap primary blue */
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-hover {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.95); /* white background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-hover {
+            opacity: 1;
+       }
+               .testimonial {
+            position: relative;
+            min-height: 520px;
+            color: #fff;
+        }
+
+        .testimonial::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .testimonial-content p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- TOP DARK NAVBAR -->
+<nav class="navbar navbar-dark bg-dark border-bottom">
+
+    <a class="navbar-brand" href="#">
+        <img src="https://preview.colorlib.com/assets/img/logo.png"
+             height="40" alt="logo">
+    </a>
+
+    <a href="#" class="text-decoration-none">
+        <div class="h5 text-secondary px-3 border-start border-end border-secondary py-3">
+            + Startup2
+        </div>
+    </a>
+
+    <div class="header-btn ms-auto">
+
+        <div class="icon-btn border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 12H3V4h18v10z"/>
+            </svg>
+        </div>
+
+        <div class="icon-btn border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path  d="M18.5 0h-14C3.12 0 2 1.12 2 2.5v19C2 22.88 3.12 24 4.5 24h14c1.38 0 2.5-1.12 2.5-2.5v-19C21 1.12 19.88 0 18.5 0zm-7 23c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm7.5-4H4V3h15v16z"/>
+            </svg>
+        </div>
+
+        <div class="icon-btn border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/>
+            </svg>
+        </div>
+
+        <div class="icon-btn border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+
+        <div class="icon-btn active border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+        </div>
+                <div class="icon-btn border-start border-secondary p-3">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="slider-area back d-flex flex-column justify-content-between text-align-center mx-auto" style="height: 300px;">
+    
+    <!-- Top div: Nav -->
+    <div class="nav-menu">
+        <nav class="navbar navbar-expand-lg navbar-dark w-100 fs-6">
+            <div class="container">
+
+                <div class="row align-items-center w-100">
+
+                    <!-- COL 1 -->
+                    <div class="col-lg-2 col-md-6 d-flex align-items-center">
+                        <a class="navbar-brand m-0" href="#">
+                            <img src="https://preview.colorlib.com/theme/startup2/img/logo.png"
+                                height="40" alt="logo">
+                        </a>
+
+                        <button class="navbar-toggler ms-auto d-lg-none" type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#mainNav">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+
+                    <!-- COL 2 -->
+                    <div class="col-lg-8">
+                        <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                            <ul class="navbar-nav fw-medium">
+
+                                <li class="nav-item mx-3">
+                                    <a class="nav-link active" href="#">Home</a>
+                                </li>
+
+                                <li class="nav-item mx-3">
+                                    <a class="nav-link text-white" href="#">Services</a>
+                                </li>
+
+                                <li class="nav-item dropdown mx-3">
+                                    <a class="nav-link text-white" href="#">
+                                        Portfolio
+                                    </a>
+                                </li>
+
+                                <li class="nav-item dropdown mx-3">
+                                    <a class="nav-link dropdown-toggle text-white"
+                                    href="#" data-bs-toggle="dropdown">
+                                        Pages
+                                    </a>
+                                    <ul class="dropdown-menu shadow">
+                                        <li><a class="dropdown-item" href="#">Portfolio Details</a></li>
+                                        <li><a class="dropdown-item" href="#">About</a></li>
+                                        <li><a class="dropdown-item" href="#">Elements</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item dropdown mx-3">
+                                    <a class="nav-link dropdown-toggle text-white"
+                                    href="#" data-bs-toggle="dropdown">
+                                        Blog
+                                    </a>
+                                    <ul class="dropdown-menu shadow">
+                                        <li><a class="dropdown-item" href="#">Blog</a></li>
+                                        <li><a class="dropdown-item" href="#">Single-blog</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown mx-3">
+                                    <a class="nav-link text-white" href="#">
+                                        Contact
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- COL 3 -->
+                    <div class="col-lg-2 d-none d-lg-flex justify-content-end">
+                        <a href="#" class="fs-6 fw-medium border-0 border-bottom border-3 border-primary text-decoration-none text-white">
+                            Say Hello
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </nav>
+    </div>
+
+    <!-- Bottom div: Text -->
+<div class="rd-text mx-5 px-5" style="margin-bottom: 20%;">
+    <h3 class="para text-white px-5 fs-1 fw-mediumbold">
+       <span>Startup you can build a</span> 
+        <p>website online using the</p>
+        <p>Bootstrap builder.</p>
+    </h3>
+    <div class="btn bg-primary mx-5 rounded-pill">
+        <a href="portfolio.html" class="text-white text-decoration-none">
+            Visit Our Works
+        </a>
+    </div>
+</div>
+
+</section>
+<div class="service-area mt-5 mb-5">
+    <div class="conatiner justify-content-center">
+        <div class="row justify-content-center mt-5 mb-5">
+            <div class="col-lg-6">
+                <div class="title text-center mb-5 mt-5 text-primary">
+                    Services
+                </div>
+                <h3 class="mainpara">
+                    With more than 20 years of 
+                    experience we can deliver the 
+                    best product design.
+                </h3>
+            </div>
+
+        </div>
+        <div class="row justify-content-center text-center mt-5 pt-5">
+            <div class="col-md-3 mx-3 border border-2 rounded p-5 justify-content-between service-card">
+                <div class="icon">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/svg_icon/1.svg">
+                    <h3 class="pt-4">Graphic design</h3>
+                        <p>Lorem ipsum dolor sit amet,</p>
+                        <p>consectetur adipiscing elit sed do</p>
+                        <p>eiusmod tempor.</p>
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mx-3 border border-2 rounded p-5 justify-content-around service-card">
+                <div class="icon">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/svg_icon/2.svg">
+                    <h3 class="pt-4">Web design</h3>
+                        <p>Lorem ipsum dolor sit amet,</p>
+                        <p>consectetur adipiscing elit sed do</p>
+                        <p>eiusmod tempor.</p>
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mx-3 border border-2 rounded p-5 justify-content-between service-card">
+                <div class="icon">
+                    <img src="	https://preview.colorlib.com/theme/startup2/img/svg_icon/3.svg">
+                    <h3 class="pt-4">Mobile app</h3>
+                        <p>Lorem ipsum dolor sit amet,</p>
+                        <p>consectetur adipiscing elit sed do</p>
+                        <p>eiusmod tempor.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="aboutus-area">
+    <div class="container-fluid pt-5 pb-5">
+        <div class="row justify-content-between">
+            <div class="col-6">
+                <img src="https://preview.colorlib.com/theme/startup2/img/about/about.png" alt="col-img">
+            </div>
+            <div class="col-6 bg-dark text-white d-flex flex-column p-5 justify-content-center align-items-start">
+                <div class="about-us-title p-3 fs-5 fw-mediumbold">
+                    About Us
+                </div>
+                <div class="about-us-text">
+                    <h3 class="pb-5">Empowering individuals </h3>
+                    <p>Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.</p>
+                    <p class="pb-5">“Function information without cross action media value.</p>
+                    <a href="#" class="boxed-btn3 bg-primary text-white text-decoration-none rounded-pill px-5 py-3">About Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ===== FEATURED WORK (FIXED SECTION) ===== -->
+
+<div class="featuredwork-area my-5 justify-content-center">
+    <h3 class="text-center my-5 fs-1">Featured Work</h3>
+    <p class="text-center">
+        Tour function information without cross action media value quickly maximize timely deliverables.
+    </p>
+
+<!-- ONE WRAPPER FOR ALL IMAGES -->
+<div class="portfolio-wrapper">
+
+    <!-- First Row -->
+    <div class="row justify-content-center align-items-center mt-5 pt-5">
+
+        <div class="col-md-6">
+            <div class="portfolio-item">
+                <img src="https://preview.colorlib.com/theme/startup2/img/portfolio/1.png"
+                     class="img-fluid portfolio-img" alt="">
+
+                <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="portfolio-item">
+                <img src="https://preview.colorlib.com/theme/startup2/img/portfolio/2.png"
+                     class="img-fluid portfolio-img" alt="">
+
+                <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Second Row -->
+    <div class="row justify-content-center align-items-center mt-4 pt-4">
+
+        <div class="col-md-3">
+            <div class="portfolio-item">
+                <img src="https://preview.colorlib.com/theme/startup2/img/portfolio/3.png"
+                     class="img-fluid portfolio-img" alt="">
+
+                <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="portfolio-item">
+                <img src="https://preview.colorlib.com/theme/startup2/img/portfolio/4.png"
+                     class="img-fluid portfolio-img" alt="">
+
+                <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="portfolio-item">
+                <img src="https://preview.colorlib.com/theme/startup2/img/portfolio/5.png"
+                     class="img-fluid portfolio-img" alt="">
+
+                <div class="portfolio-hover">
+                    <span class="text-primary">App Design</span>
+                    <h5>Colorlib Mobile App</h5>
+                    <a href="#" class="btn btn-primary btn-sm rounded-pill mt-2">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row p-5">
+        <div class="col-md-6 d-flex justify-content-center align-items-center">
+            <div class="work-info text-center p-5">
+                <div class="title-section">
+                    <h3>How we work</h3>
+                </div>
+                <p class="mid-text">“Function information without cross action media value.</p>
+                <p class="last-p px-5 text-secondary">Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.</p>
+                <div class="video_watch d-flex justify-content-center align-items-center mt-3">
+                    <div class="btn b">
+                        <a href="https://www.youtube.com/watch?v=D7tF-cY2M9o">
+                            <i class="fa fa-play fs-5 text-white rounded-circle border-0 bg-primary p-4"></i>
+                        </a>
+                    </div>
+                    <span class="ps-3">Watch Our Video</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex justify-content-center align-items-center">
+            <img src="https://preview.colorlib.com/theme/startup2/img/work/work.png" class="img-fluid rounded">
+        </div>
+</div>
+<div class="team-area">
+    <div class="container text-center my-5">
+
+        <!-- Title -->
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="title text-center mb-5 mt-5 text-primary">
+                    <h2>Team Members</h2>
+                    <p class="text-secondary">Our dedicated team of professionals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Members -->
+        <div class="row text-center justify-content-center">
+
+            <div class="col-lg-2 col-md-6 px-3 mb-4">
+                <div class="team-im">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/team/1.png"
+                         class="img-fluid mb-3" alt="team member">
+                    <h5 class="mb-0">Brandon Yeald</h5>
+                    <small class="text-muted">CEO & Founder</small>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 px-3 mb-4">
+                <div class="team-im">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/team/2.png"
+                         class="img-fluid mb-3" alt="team member">
+                    <h5 class="mb-0">Calvin Anderson</h5>
+                    <small class="text-muted">Graphics Designer</small>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 px-3 mb-4">
+                <div class="team-im">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/team/3.png"
+                         class="img-fluid mb-3" alt="team member">
+                    <h5 class="mb-0">Roman Solo</h5>
+                    <small class="text-muted">Wordpress Developer</small>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 px-3 mb-4">
+                <div class="team-im">
+                    <img src="https://preview.colorlib.com/theme/startup2/img/team/4.png"
+                         class="img-fluid mb-3" alt="team member">
+                    <h5 class="mb-0">Yeald Kin</h5>
+                    <small class="text-muted">Software Engineer</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+</div>
+<div id="testimonialSlider" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <div class="testimonial d-flex align-items-center"
+                 style="background:url('https://preview.colorlib.com/theme/startup2/img/testmonial/banner.png') center/cover;">
+                <div class="testimonial-content">
+                    <h1 class="display-4">“</h1>
+                    <p>
+                        Donec imperdiet congue orci consequat mattis.<br>
+                        Donec rutrum porttitor sollicitudin.<br>
+                        Pellentesque id dolor tempor sapien.
+                    </p>
+
+                    <div class="testimonial-author mt-4">
+                        <img src="img/testmonial/thumb.png">
+                        <h6 class="mb-0">Robert Thomson</h6>
+                        <small>Business Owner</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <div class="testimonial d-flex align-items-center"
+                 style="background:url('https://preview.colorlib.com/theme/startup2/img/testmonial/banner.png') center/cover;">
+                <div class="testimonial-content">
+                    <h1 class="display-4">“</h1>
+                    <p>
+                        Donec imperdiet congue orci consequat mattis.<br>
+                        Donec rutrum porttitor sollicitudin.<br>
+                        Pellentesque id dolor tempor sapien.
+                    </p>
+
+                    <div class="testimonial-author mt-4">
+                        <img src="img/testmonial/thumb.png">
+                        <h6 class="mb-0">Sarah Williams</h6>
+                        <small>UI/UX Designer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <div class="testimonial d-flex align-items-center"
+                 style="background:url('https://preview.colorlib.com/theme/startup2/img/testmonial/banner.png') center/cover;">
+                <div class="testimonial-content">
+                    <h1 class="display-4">“</h1>
+                    <p>
+                        Donec imperdiet congue orci consequat mattis.<br>
+                        Donec rutrum porttitor sollicitudin.<br>
+                        Pellentesque id dolor tempor sapien.
+                    </p>
+
+                    <div class="testimonial-author mt-4">
+                        <img src="img/testmonial/thumb.png">
+                        <h6 class="mb-0">Michael Lee</h6>
+                        <small>Web Developer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button"
+            data-bs-target="#testimonialSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+            data-bs-target="#testimonialSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+<section class="py-5 my-5">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+            <h2 class="fw-semibold">Get in Touch</h2>
+            <p class="text-secondary mx-auto mt-3" style="max-width: 600px;">
+                Tour function information without cross action media value quickly
+                maximize timely deliverables.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <form>
+
+                    <!-- Name & Email -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <input type="text"
+                                   class="form-control rounded-pill border-secondary"
+                                   placeholder="Your Name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="email"
+                                   class="form-control rounded-pill border-secondary"
+                                   placeholder="Email">
+                        </div>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="mb-4">
+                        <input type="text"
+                               class="form-control rounded-pill border-secondary"
+                               placeholder="Subject">
+                    </div>
+
+                    <!-- Message -->
+                    <div class="mb-5">
+                        <textarea class="form-control rounded-small border-secondary" rows="5" placeholder="Message"></textarea>
+                    </div>
+
+                    <!-- Button -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-brand rounded-pill px-5 py-3 bg-primary text-white">
+                            Send Message
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+<footer class="footer bg-dark text-white pt-5" style="height: 300px;">
+
+    <div class="container h-100 d-flex flex-column">
+
+        <!-- Top Footer -->
+        <div class="row align-items-center pb-4" style="height: 70%;">
+
+            <!-- Logo -->
+            <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+                <img src="https://preview.colorlib.com/theme/startup2/img/logo.png">
+            </div>
+
+            <!-- Menu -->
+            <div class="col-lg-6 col-md-6 mb-3 mb-lg-0">
+                <ul class="nav justify-content-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">Pages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="col-lg-3 text-lg-end text-center">
+                <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2">
+                    <i class="fa fa-facebook"></i>
+                </a>
+                <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2">
+                    <i class="fa fa-twitter"></i>
+                </a>
+                <a href="#" class="btn btn-outline-light btn-sm rounded-circle me-2">
+                    <i class="fa fa-instagram"></i>
+                </a>
+                <a href="#" class="btn btn-outline-light btn-sm rounded-circle">
+                    <i class="fa fa-google-plus"></i></a>
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <hr class="border-secondary">
+
+        <!-- Bottom Footer (MOVED SLIGHTLY UP) -->
+        <div class="text-center pt-2 pb-3">
+            <small class="text-secondary">
+                Copyright ©2026 All rights reserved | This template is made with
+                <span class="text-danger">♥</span> by
+                <a href="#" class="text-primary text-decoration-none">Colorlib</a>
+            </small>
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
